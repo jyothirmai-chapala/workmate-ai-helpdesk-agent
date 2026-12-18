@@ -81,10 +81,6 @@ From `backend/`: `pip install -r requirements.txt && pytest -q`.
 
 The tests cover normal HR/IT input, two prompt-injection patterns, out-of-scope input, empty input, PII redaction, and the unanswerable/no-index retrieval path. A GitHub Actions workflow is configured to execute the suite. Check the repository Actions tab for the actual run result after GitHub finishes the workflow.
 
-## Voice demo
-
-In a supported browser (Chrome recommended), click the microphone and speak a policy question. Browser speech recognition transcribes it and sends it to the same `/chat` endpoint; browser speech synthesis reads the answer. Browser support and secure-context requirements apply.
-
 ## Security limitations
 
 - All policy text and employee records are synthetic.
