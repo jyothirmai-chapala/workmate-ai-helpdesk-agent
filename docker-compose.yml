@@ -5,8 +5,7 @@ services:
       POSTGRES_DB: workmate
       POSTGRES_USER: workmate
       POSTGRES_PASSWORD: workmate
-    ports:
-      - "5432:5432"
+    ports: ["5432:5432"]
     volumes:
       - postgres_data:/var/lib/postgresql/data
       - ./database/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
@@ -16,21 +15,21 @@ services:
       timeout: 3s
       retries: 10
   backend:
-    build: ./backend
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
     env_file: .env
     environment:
       DATABASE_URL: postgresql://workmate:workmate@db:5432/workmate
-      PYTHONPATH: /app
-    ports:
-      - "8000:8000"
+      PYTHONPATH: /workspace/backend
+      PYTHON_EXECUTABLE: python
+    ports: ["8000:8000"]
     depends_on:
       db:
         condition: service_healthy
   frontend:
     build: ./frontend
-    ports:
-      - "5173:5173"
-    depends_on:
-      - backend
+    ports: ["5173:5173"]
+    depends_on: [backend]
 volumes:
   postgres_data:
